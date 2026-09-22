@@ -61,14 +61,16 @@ def _read_xlsx_sheet(xlsx_path: Path, sheet_name: str) -> list[list]:
         # Find sheet index by name
         with z.open("xl/workbook.xml") as f:
             wb_tree = ET.parse(f)
-        sheet_elem = next(
-            (s for s in wb_tree.findall(f".//{{{_NS}}}sheet")
-             if s.get("name") == sheet_name),
-            None
-        )
-        if sheet_elem is None:
-            raise KeyError(f"Sheet '{sheet_name}' not found in {xlsx_path.name}")
-        sheet_id = sheet_elem.get("sheetId")
+        
+        root = wb_tree.getroot()
+
+        all_elements = list(root.iter())
+
+        for elem in all_elements:
+            if "name" in elem.attrib:
+                if elem.attrib["name"] == sheet_name:
+                    rID = elem.attrib["{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"]
+                    sheet_id = rID.replace("rId", "").replace("rID", "")
 
         with z.open(f"xl/worksheets/sheet{sheet_id}.xml") as f:
             ws_tree = ET.parse(f)
