@@ -32,8 +32,10 @@ The installer places `uv` at `~/.local/bin/uv` and adds `~/.local/bin` to your `
 Both files must be in the same directory:
 
 ```
-validate_edna_output.py
+backup_results.sh
 check_phyloseq.R
+validate_edna_output.py
+validate_samplesheet.py
 ```
 
 ### 1.3 Environment variables
@@ -65,11 +67,11 @@ source ~/.bashrc
 ### 2.1 Basic usage
 
 ```bash
-# Check all pipeline directories including intermediate steps
-uv run --script validate_edna_output.py <project_dir>
+# Before running pipeline, check samplesheet
+uv run --script validate_samplesheet.py --samplesheet <path/to/samplsheet> --metadata <path/to/metadata>
 
-# Check shared/collaborator directories only (recommended before sharing)
-uv run --script validate_edna_output.py <project_dir> --partial
+# After running pipeline, check all results directories
+uv run --script validate_edna_output.py <project_dir>
 
 # Next, run backup script
 bash backup_results.sh <project_dir>
