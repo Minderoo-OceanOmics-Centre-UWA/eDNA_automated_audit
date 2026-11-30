@@ -1100,7 +1100,7 @@ def check_proportional_filter_dir(pf_dir: Path, p: str, a: str, results: Results
 
 def check_cutadapt_dir(ca_dir: Path, p: str, a: str, results: Results):
     d = "01-cutadapt"
-    for subdir in ["assigned", "all-primers-trimmed", "unknown"]:
+    for subdir in ["Assigned", "all-primers-trimmed", "Unknown"]:
         check_dir(ca_dir / subdir, results, a, d)
 
 
